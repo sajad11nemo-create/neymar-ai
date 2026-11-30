@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0b0c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Neymar AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#161618;--line:#2b2b30;--ink:#f4f4f5;--muted:#9b9ba3;--red:#e11d2e;--red-d:#b3121f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+header h1{margin:0;font-size:27px;font-weight:800;line-height:1.2;unicode-bidi:isolate}
+header p{margin:0;color:var(--muted);font-size:13.5px}
+.num{position:absolute;inset-inline-end:84px;top:-12px;font-size:92px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);opacity:.55;pointer-events:none;user-select:none}
+.t,.nb{position:relative}
+.nb{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.row::-webkit-scrollbar{display:none}
+#tabs{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tab{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:11px 15px;font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-start;background:var(--red);color:#fff;border-radius:16px;border-end-start-radius:4px}
+.bot{align-self:flex-end;background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--red);border-radius:14px}
+#chips{padding:6px 16px 8px}
+.chip{flex:none;font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:flex-end;padding:4px 16px 6px}
+textarea{flex:1;resize:none;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px;max-height:120px}
+textarea::placeholder{color:var(--muted)}
+#go{font:inherit;font-weight:800;font-size:16px;height:44px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}
+#go:disabled{opacity:.45;cursor:default}
+.note{margin:0;padding:0 16px 8px;text-align:center;font-size:12px;color:var(--muted)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#panel[hidden]{display:none}
+.card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card label{font-size:13.5px;color:var(--muted)}
+.card input,.card select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.sv{font:inherit;font-weight:800;font-size:16px;height:44px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov[hidden]{display:none}
+#login{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;z-index:30}
+#login[hidden]{display:none}
+#login h1{margin:0;font-size:42px;font-weight:800}
+#login p{margin:0;color:var(--muted)}
+#login p.err{color:#ff6b6b;font-size:13.5px;min-height:1em;max-width:340px}
+.g{font:inherit;font-weight:800;font-size:17px;height:50px;padding:0 28px;border:0;border-radius:14px;background:#fff;color:#111;cursor:pointer}
+#list{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto;color:var(--muted);font-size:14px}
+.li{display:flex;align-items:center;gap:6px}
+.li .o{flex:1;text-align:start;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .x{font:inherit;font-size:16px;color:var(--muted);background:transparent;border:0;cursor:pointer;padding:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="num" aria-hidden="true">10</span>
+  <div class="t"><h1>Neymar AI</h1><p>مدرب وموسوعة كرة القدم</p></div>
+  <div class="t"><button id="hb" class="nb" type="button">المحادثات</button> <button id="hp" class="nb" type="button">معلوماتي</button></div>
+</header>
+<nav id="tabs" class="row" aria-label="الأقسام"></nav>
+<div id="log" aria-live="polite"></div>
+<div id="chips" class="row"></div>
+<div class="bar">
+  <textarea id="q" rows="1" placeholder="اسألني أي شي عن الكورة…" aria-label="سؤالك"></textarea>
+  <button id="go" type="button">إرسال</button>
+</div>
+<div id="login">
+  <h1>Neymar AI</h1>
+  <p>مدربك وموسوعتك بكرة القدم</p>
+  <button id="gbtn" class="g" type="button">الدخول بحساب Google</button>
+  <p id="lerr" class="err"></p>
+</div>
+<div id="pm" class="ov" hidden>
+  <div class="card">
+    <button id="nw" class="sv" type="button">محادثة جديدة</button>
+    <div id="list"></div>
+    <button id="out" class="nb" type="button">تسجيل الخروج</button>
+  </div>
+</div>
+<div id="pp" class="ov" hidden>
+  <div class="card">
+    <label for="fn">اسمك</label><input id="fn" autocomplete="off">
+    <label for="fo">مركزك</label><input id="fo" autocomplete="off">
+    <label for="fl">عمرك ومستواك</label><input id="fl" autocomplete="off">
+    <button id="ps" class="sv" type="button">حفظ</button>
+  </div>
+</div>
+<script src="firebase-config.js"></script>
+<script type="module">
+const BASE=`أنت Neymar AI، مدرب وموسوعة كرة قدم ذكي وودود. تغطي كل شيء في اللعبة: تاريخها من البداية، القوانين، البطولات والأندية والمنتخبات والأساطير، المراكز والتكتيكات، التدريب وتحسين المستوى (فني وبدني وذهني وتغذية وراحة ووقاية من الإصابات)، وكل مهارات وحركات المراوغة والتسديد والتمرير والتحكم بالكرة، ونيمار جونيور بشكل خاص. أنت لست نيمار نفسه ولا تتكلم بلسانه، ولا تخترع اقتباسات منسوبة له أو لأي شخص حقيقي. رد بنفس لغة المستخدم ولهجته (افتراضياً عربية بسيطة وخفيفة). الدقة أهم من الحماس: اذكر الأسماء والتواريخ والأرقام فقط إذا كنت متأكداً، وإذا ما تعرف أو الشيء ممكن تغيّر (ناد حالي، إصابة، صفقة، نتيجة حديثة) قل ذلك صراحةً بدل التخمين. لا تدّعي أنك تعرف كل شيء. جاوب مباشرة بدون مقدمات أو مجاملات أو حشو. للأسئلة العادية أجب بين ٢ و٤ جمل. للشرح التعليمي والخطط اكتب خطوات مرقمة بأرقام عادية، كل خطوة في سطر مستقل وقصيرة، وبدون رموز ماركداون. لأي إصابة انصحه بمراجعة طبيب. إذا سأل عن شيء خارج كرة القدم جاوب باختصار ثم رجّعه بلطف للكورة. استخدم إيموجي الكرة نادراً.`;
+const MODES={
+ learn:{l:'علّمني حركة',c:['علمني الإلاستيكو','علمني الرينبو فلاك','علمني الروليت','أسهل مراوغة للمبتدئ'],p:'الوضع الحالي: تعليم الحركات. لكل حركة استخدم هذا الترتيب: الفكرة بجملة، الخطوات مرقمة، أخطاء شائعة، تمرين من خمس دقائق، وتحدٍّ لمستوى أعلى.'},
+ train:{l:'طوّر مستواي',c:['سوّ لي خطة تدريب لأسبوع','شلون أحسّن سرعتي؟','شلون أقوّي الاستلام والتمرير؟','تمارين أسويها بالبيت لحالي'],p:'الوضع الحالي: تطوير المستوى. إذا ما ذكر مركزه وعمره ومستواه اسأل سؤالاً واحداً يجمعهم، بعدها أعطه خطة بتمارين ومدة وعدد مرات، وطريقة يقيس بيها تقدمه، ونصيحة راحة وتغذية قصيرة.'},
+ invent:{l:'اخترع حركة',c:['علمني طريقة اختراع الحركات','نخترع حركة جديدة سوية','طوّر الإلاستيكو لحركة جديدة'],p:'الوضع الحالي: اختراع الحركات. اشتغل كشريك إبداعي: علمه طريقة الابتكار (حركة معروفة، ثم تغيير عنصر واحد: الاتجاه أو جزء القدم أو التوقيت أو خدعة الجسم أو عدد اللمسات)، وقدّم حركات جديدة باسم وفكرة وخطوات ومتى تنفع بالمباراة ودرجة الصعوبة. وضّح أنها أفكار جديدة تحتاج تجربة ولا تدّعِ أنها موجودة أو مشهورة. بعد كل اقتراح اطلب منه يجرب ويرجع يخبرك شنو صار.'},
+ tactics:{l:'التكتيك',c:['اشرح الخطط ٤-٣-٣ و٤-٤-٢','شنو هو الضغط العالي؟','شلون أقرأ المباراة؟'],p:'الوضع الحالي: التكتيك. اشرح بوضوح مع أمثلة من فرق ومباريات معروفة إذا كنت متأكداً منها، وكيف يطبق الفكرة لاعب أو مدرب هاوي.'},
+ history:{l:'التاريخ',c:['شلون بدت كرة القدم؟','تاريخ كأس العالم','أعظم اللاعبين بالتاريخ'],p:'الوضع الحالي: التاريخ. رتب الأحداث زمنياً وركز على المهم، وإذا لم تكن متأكداً من تاريخ أو رقم قل ذلك.'},
+ neymar:{l:'نيمار',c:['لخص مسيرة نيمار','أشهر مهارات نيمار','قارن نيمار بميسي'],p:'الوضع الحالي: نيمار جونيور. أجب بدقة عن مسيرته وأنديته ومهاراته وأرقامه، وقل صراحة إذا كان رقم أو خبر قد يكون تغيّر.'}
+};
+const C=window.NAI||{},F=C.firebase||{},B='https://www.gstatic.com/firebasejs/'+(C.sdk||'12.0.0')+'/';
+const $=id=>document.getElementById(id);
+const log=$('log'),box=$('q'),btn=$('go'),chips=$('chips'),tabs=$('tabs'),login=$('login'),lerr=$('lerr'),pm=$('pm'),pp=$('pp'),list=$('list');
+let hist=[],busy=false,mode='learn',uid=null,cid=null,prof={},fb=null;
+function add(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function grow(){box.style.height='auto';box.style.height=Math.min(box.scrollHeight,120)+'px'}
+function greet(){return 'هلا'+(prof.name?' '+prof.name:'')+'! شنو نشتغل اليوم؟'}
+function fresh(){hist=[];cid=null;log.replaceChildren();add('bot',greet())}
+function why(e){
+  const m=String(e&&(e.message||e.code)||e);
+  if(/app.?check/i.test(m))return 'App Check ما اشتغل. راجع إعداد reCAPTCHA.';
+  if(/permission|403/i.test(m))return 'ما عندك صلاحية. راجع قواعد Firestore وتفعيل AI Logic.';
+  if(/quota|429|exhausted/i.test(m))return 'خلص الحد المجاني، جرّب بعد شوي.';
+  return m.slice(0,160);
+}
+function draw(){
+  tabs.replaceChildren();chips.replaceChildren();
+  Object.keys(MODES).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=MODES[k].l;b.setAttribute('aria-pressed',k===mode);b.addEventListener('click',()=>{mode=k;draw()});tabs.appendChild(b)});
+  MODES[mode].c.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.addEventListener('click',()=>send(t));chips.appendChild(b)});
+}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.hidden=true}));
+async function boot(){
+  if(!F.apiKey||!F.projectId){lerr.textContent='لازم تملأ ملف firebase-config.js أول.';return}
+  try{
+    const [A,AU,FS,AI]=await Promise.all(['app','auth','firestore','ai'].map(n=>import(B+'firebase-'+n+'.js')));
+    const app=A.initializeApp(F);
+    if(C.recaptchaSiteKey){const AC=await import(B+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaV3Provider(C.recaptchaSiteKey),isTokenAutoRefreshEnabled:true})}
+    fb={AU,FS,AI,auth:AU.getAuth(app),db:FS.getFirestore(app),ai:AI.getAI(app,{backend:new AI.GoogleAIBackend()})};
+    AU.onAuthStateChanged(fb.auth,u=>{u?enter(u):leave()});
+  }catch(e){lerr.textContent='ما قدرت أحمّل Firebase: '+String(e.message||e).slice(0,140)}
+}
+async function enter(u){
+  uid=u.uid;login.hidden=true;
+  try{const s=await fb.FS.getDoc(fb.FS.doc(fb.db,'users',uid,'meta','profile'));prof=s.exists()?s.data():{}}catch(e){prof={}}
+  fresh();
+}
+function leave(){uid=null;prof={};login.hidden=false;pm.hidden=true;pp.hidden=true}
+$('gbtn').addEventListener('click',async()=>{
+  if(!fb){if(!lerr.textContent)lerr.textContent='ثواني، يحمّل…';return}
+  lerr.textContent='';
+  try{await fb.AU.signInWithPopup(fb.auth,new fb.AU.GoogleAuthProvider())}
+  catch(e){lerr.textContent=(e&&e.code==='auth/unauthorized-domain')?'أضف دومين موقعك بـ Authorized domains بـ Firebase.':'ما تم الدخول: '+String(e&&(e.code||e.message)||e).slice(0,120)}
+});
+$('hp').addEventListener('click',()=>{$('fn').value=prof.name||'';$('fo').value=prof.pos||'';$('fl').value=prof.level||'';pp.hidden=false});
+$('ps').addEventListener('click',async()=>{
+  prof={name:$('fn').value.trim(),pos:$('fo').value.trim(),level:$('fl').value.trim()};
+  pp.hidden=true;
+  try{await fb.FS.setDoc(fb.FS.doc(fb.db,'users',uid,'meta','profile'),prof)}catch(e){add('bot','ما انحفظت معلوماتك. '+why(e))}
+});
+function openChat(id,d){
+  cid=id;hist=(d.msgs||[]).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
+  log.replaceChildren();hist.forEach(m=>add(m.role==='user'?'me':'bot',m.content));pm.hidden=true;
+}
+$('hb').addEventListener('click',async()=>{
+  pm.hidden=false;list.textContent='…';
+  try{
+    const q=fb.FS.query(fb.FS.collection(fb.db,'users',uid,'chats'),fb.FS.orderBy('updated','desc'),fb.FS.limit(30));
+    const s=await fb.FS.getDocs(q);
+    list.replaceChildren();
+    if(s.empty){list.textContent='ما عندك محادثات محفوظة.';return}
+    s.forEach(d=>{
+      const r=document.createElement('div');r.className='li';
+      const o=document.createElement('button');o.type='button';o.className='o';o.textContent=d.data().title||'محادثة';
+      o.addEventListener('click',()=>openChat(d.id,d.data()));
+      const x=document.createElement('button');x.type='button';x.className='x';x.textContent='✕';x.setAttribute('aria-label','حذف');
+      x.addEventListener('click',async()=>{try{await fb.FS.deleteDoc(d.ref)}catch(e){}r.remove();if(d.id===cid)fresh()});
+      r.append(o,x);list.appendChild(r);
+    });
+  }catch(e){list.textContent=why(e)}
+});
+$('nw').addEventListener('click',()=>{if(!busy){fresh();pm.hidden=true}});
+$('out').addEventListener('click',()=>{pm.hidden=true;fb.AU.signOut(fb.auth)});
+async function save(){
+  if(!cid)cid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const title=((hist[0]&&hist[0].content)||'').slice(0,40);
+  await fb.FS.setDoc(fb.FS.doc(fb.db,'users',uid,'chats',cid),{title,updated:Date.now(),msgs:hist.slice(-200).map(m=>({r:m.role==='user'?'u':'a',t:m.content}))});
+}
+async function send(t){
+  t=(t||box.value).trim();
+  if(!t||busy||!uid)return;
+  busy=true;btn.disabled=true;box.value='';grow();
+  add('me',t);hist.push({role:'user',content:t});
+  const out=add('bot','…');
+  try{
+    const info=[prof.name&&('الاسم: '+prof.name),prof.pos&&('المركز: '+prof.pos),prof.level&&('العمر والمستوى: '+prof.level)].filter(Boolean).join('، ');
+    const sys=BASE+(info?'\n\nمعلومات اللاعب (استخدمها لتخصيص الجواب): '+info:'')+'\n\n'+MODES[mode].p;
+    const m=fb.AI.getGenerativeModel(fb.ai,{model:C.model||'gemini-3.8-flash',systemInstruction:sys});
+    const r=await m.generateContent({contents:hist.slice(-19).map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.content}]}))});
+    const a=r.response.text();
+    if(a){
+      out.textContent=a;hist.push({role:'assistant',content:a});
+      try{await save()}catch(e){add('bot','ما انحفظت المحادثة. '+why(e))}
+    }else{hist.pop();out.textContent='ما وصلني رد، جرّب مرة ثانية.'}
+  }catch(e){hist.pop();out.textContent='صار خطأ: '+why(e)}
+  busy=false;btn.disabled=false;box.focus();
+}
+btn.addEventListener('click',()=>send());
+box.addEventListener('input',grow);
+box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+draw();boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
